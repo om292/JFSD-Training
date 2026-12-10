@@ -1,0 +1,20 @@
+MongoDB Atlas setup
+===================
+
+Each project reads its connection string from the MONGODB_URI environment variable.
+Do not put your real username, password, or Atlas URI in source files or commit it.
+
+PowerShell - User Management (run from the repository root):
+  cd JFSD-TrainingMain\management
+  $env:MONGODB_URI="mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/user_management?retryWrites=true&w=majority"
+  .\mvnw.cmd spring-boot:run
+
+PowerShell - Employee Management (run from the repository root):
+  cd employeemanagement
+  $env:MONGODB_URI="mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/employee_management?retryWrites=true&w=majority"
+  .\mvnw.cmd spring-boot:run
+
+Replace placeholders locally. URL-encode special characters in the password. The URI
+selects the database; the applications use collections `users` / `employees` and
+`database_sequences` in their respective databases. Run only one app at a time unless
+you override the second app's port (for example, --server.port=8081).
