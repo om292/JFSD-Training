@@ -1,0 +1,35 @@
+[
+  {
+    "_id": "u1",
+    "name": "Asha Nair",
+    "email": "asha@approvalflow.test",
+    "passwordHash": "$2a$10$7EqJtq98hPqEX7fNZaFWoOHi5E2p8u6L2z5s3v9r8y1x4w7z0a1b2",
+    "role": "EMPLOYEE",
+    "department": "Engineering",
+    "active": true,
+    "createdAt": "2026-12-01T09:00:00Z",
+    "updatedAt": "2026-12-01T09:00:00Z"
+  },
+  {
+    "_id": "u2",
+    "name": "Priya Sharma",
+    "email": "priya@approvalflow.test",
+    "passwordHash": "$2a$10$7EqJtq98hPqEX7fNZaFWoOHi5E2p8u6L2z5s3v9r8y1x4w7z0a1b2",
+    "role": "MANAGER",
+    "department": "Engineering",
+    "active": true,
+    "createdAt": "2026-12-01T09:05:00Z",
+    "updatedAt": "2026-12-01T09:05:00Z"
+  },
+  {
+    "_id": "u3",
+    "name": "Ravi Kumar",
+    "email": "ravi@approvalflow.test",
+    "passwordHash": "$2a$10$7EqJtq98hPqEX7fNZaFWoOHi5E2p8u6L2z5s3v9r8y1x4w7z0a1b2",
+    "role": "ADMIN",
+    "department": "IT",
+    "active": true,
+    "createdAt": "2026-12-01T09:10:00Z",
+    "updatedAt": "2026-12-01T09:10:00Z"
+  }
+]
