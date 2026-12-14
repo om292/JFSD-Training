@@ -1,0 +1,710 @@
+Build succeeded (Java 17).
+==========================================
+             CHENNAI RIDE APP
+     One Working Day Simulation (Java 17)
+==========================================
+Starting simulated clock: 2026-12-11T08:30
+
+========== CHENNAI WORLD ==========
+
+CUSTOMERS:
+CUS-1001 | Arun | Location: Egmore | Wallet: ₹2,000.00
+CUS-1002 | Priya | Location: T. Nagar | Wallet: ₹1,500.00
+CUS-1003 | Karthik | Location: Koyambedu | Wallet: ₹1,000.00
+CUS-1004 | Divya | Location: Perungudi | Wallet: ₹800.00
+CUS-1005 | Meera | Location: Chennai Central | Wallet: ₹500.00
+
+CAPTAINS:
+CAP-2001 | Ravi | BIKE | Egmore | AVAILABLE
+CAP-2002 | Mani | BIKE | T. Nagar | AVAILABLE
+CAP-2003 | Suresh | AUTO | Koyambedu | AVAILABLE
+CAP-2099 | Bala | AUTO | Perungudi | AVAILABLE | MaxTrip: 40.0 km | Dues: ₹490.00
+CAP-2004 | Ganesh | AUTO | Sholinganallur | AVAILABLE
+CAP-2005 | Ajith | CAB_ECONOMY | Egmore | AVAILABLE | MaxTrip: 5.0 km
+CAP-2006 | Vijay | CAB_ECONOMY | Chennai Central | AVAILABLE
+CAP-2007 | Kumar | CAB_PREMIUM | Chennai Airport | AVAILABLE
+CAP-2008 | Senthil | CAB_PREMIUM | Tambaram | KYC_PENDING
+===================================
+
+
+========== SCENARIO 1: FARE ESTIMATES (9:10 AM) ==========
+Bike         | 24.00 km | ETA 52 min | Surge 1.4x | Base ₹160.98   | Est ₹225.37  
+Auto         | 24.00 km | ETA 66 min | Surge 1.4x | Base ₹354.96   | Est ₹496.94  
+Cab Economy  | 24.00 km | ETA 45 min | Surge 1.4x | Base ₹453.45   | Est ₹634.83  
+Cab Premium  | 24.00 km | ETA 45 min | Surge 1.9x | Base ₹649.93   | Est ₹1,234.87
+
+========== SCENARIO 2: HAPPY PATH (BIKE + WALLET) ==========
+[PUSH] Priya | RIDE_REQUESTED | Ride RIDE-5001 requested from T. Nagar to Tambaram
+[PUSH] Priya | CAPTAIN_ASSIGNED | Captain Mani assigned for RIDE-5001
+[SMS] Priya | CAPTAIN_ASSIGNED | Captain Mani assigned for RIDE-5001
+[WHATSAPP] +91 98401 23002 (Priya) | CAPTAIN_ASSIGNED | Captain Mani assigned for RIDE-5001
+[PUSH] Mani | CAPTAIN_ASSIGNED | New ride RIDE-5001 assigned: pickup at T. Nagar
+[SMS] Mani | CAPTAIN_ASSIGNED | New ride RIDE-5001 assigned: pickup at T. Nagar
+[WHATSAPP] +91 98401 23102 (Mani) | CAPTAIN_ASSIGNED | New ride RIDE-5001 assigned: pickup at T. Nagar
+--- Matching Offer Log ---
+  * Offer accepted by CAP-2002 (Mani) at T. Nagar (0.00 km away, ETA 09:21)
+[PUSH] Priya | CAPTAIN_ARRIVED | Captain Mani has arrived at T. Nagar
+[WHATSAPP] +91 98401 23002 (Priya) | CAPTAIN_ARRIVED | Captain Mani has arrived at T. Nagar
+[PUSH] Mani | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5001
+[WHATSAPP] +91 98401 23102 (Mani) | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5001
+[PUSH] Priya | RIDE_STARTED | Ride RIDE-5001 started towards Tambaram
+[PUSH] Mani | RIDE_STARTED | Trip started for RIDE-5001
+-------- CHENNAI RIDE RECEIPT --------
+Fare before surge : ₹147.48
+Waiting charge    : ₹0.00
+Surge charge      : ₹14.75
+Night charge      : ₹0.00
+Trip fare         : ₹162.23
+Coupon discount   : ₹0.00
+Previous fees     : ₹0.00
+Subtotal          : ₹162.23
+GST (5%)          : ₹8.11
+--------------------------------------
+TOTAL             : ₹170.34
+--------------------------------------
+
+Payment Method: WALLET
+Payment Status: SUCCESS
+Message: Wallet payment successful: ₹170.34
+[PUSH] Priya | PAYMENT_SUCCESS | Payment of ₹170.34 succeeded via WALLET
+[SMS] Priya | PAYMENT_SUCCESS | Payment of ₹170.34 succeeded via WALLET
+[WHATSAPP] +91 98401 23002 (Priya) | PAYMENT_SUCCESS | Payment of ₹170.34 succeeded via WALLET
+[PUSH] Priya | RIDE_COMPLETED | Ride RIDE-5001 completed
+[SMS] Priya | RIDE_COMPLETED | Ride RIDE-5001 completed
+[WHATSAPP] +91 98401 23002 (Priya) | RIDE_COMPLETED | Ride RIDE-5001 completed
+[PUSH] Mani | RIDE_COMPLETED | Ride RIDE-5001 completed (WALLET)
+[SMS] Mani | RIDE_COMPLETED | Ride RIDE-5001 completed (WALLET)
+[WHATSAPP] +91 98401 23102 (Mani) | RIDE_COMPLETED | Ride RIDE-5001 completed (WALLET)
+
+--- Ride Timeline ---
+2026-12-11T09:20 | Ride Requested | Ride requested
+2026-12-11T09:20 | Captain Assigned | Captain CAP-2002 (Mani) assigned, ETA 09:21
+2026-12-11T09:21 | Captain Arrived | Captain reached pickup
+2026-12-11T09:22 | Ride In Progress | OTP verified; trip started
+2026-12-11T10:32 | Ride In Progress | Destination reached (Tambaram)
+2026-12-11T10:32 | Ride Completed | Payment successful via WALLET; ride completed
+
+
+========== SCENARIO 3: REJECTIONS (SHORT-TRIP CAPTAIN) ==========
+[PUSH] Arun | RIDE_REQUESTED | Ride RIDE-5002 requested from Egmore to Tambaram
+[PUSH] Arun | CAPTAIN_ASSIGNED | Captain Vijay assigned for RIDE-5002
+[SMS] Arun | CAPTAIN_ASSIGNED | Captain Vijay assigned for RIDE-5002
+[WHATSAPP] +91 98401 23001 (Arun) | CAPTAIN_ASSIGNED | Captain Vijay assigned for RIDE-5002
+[PUSH] Vijay | CAPTAIN_ASSIGNED | New ride RIDE-5002 assigned: pickup at Egmore
+[SMS] Vijay | CAPTAIN_ASSIGNED | New ride RIDE-5002 assigned: pickup at Egmore
+[WHATSAPP] +91 98401 23105 (Vijay) | CAPTAIN_ASSIGNED | New ride RIDE-5002 assigned: pickup at Egmore
+--- Matching Offer Log ---
+  * Offer rejected by CAP-2005 (Ajith): trip 24.0 km exceeds preferred max 5.0 km
+  * Skipped CAP-2005 (Ajith): already rejected or cancelled this ride
+  * Offer accepted by CAP-2006 (Vijay) at Chennai Central (1.50 km away, ETA 10:45)
+[PUSH] Arun | CAPTAIN_ARRIVED | Captain Vijay has arrived at Egmore
+[WHATSAPP] +91 98401 23001 (Arun) | CAPTAIN_ARRIVED | Captain Vijay has arrived at Egmore
+[PUSH] Vijay | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5002
+[WHATSAPP] +91 98401 23105 (Vijay) | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5002
+[PUSH] Arun | RIDE_STARTED | Ride RIDE-5002 started towards Tambaram
+[PUSH] Vijay | RIDE_STARTED | Trip started for RIDE-5002
+-------- CHENNAI RIDE RECEIPT --------
+Fare before surge : ₹453.45
+Waiting charge    : ₹0.00
+Surge charge      : ₹181.38
+Night charge      : ₹0.00
+Trip fare         : ₹634.83
+Coupon discount   : ₹0.00
+Previous fees     : ₹0.00
+Subtotal          : ₹634.83
+GST (5%)          : ₹31.74
+--------------------------------------
+TOTAL             : ₹666.57
+--------------------------------------
+
+Payment Method: WALLET
+Payment Status: SUCCESS
+Message: Wallet payment successful: ₹666.57
+[PUSH] Arun | PAYMENT_SUCCESS | Payment of ₹666.57 succeeded via WALLET
+[SMS] Arun | PAYMENT_SUCCESS | Payment of ₹666.57 succeeded via WALLET
+[WHATSAPP] +91 98401 23001 (Arun) | PAYMENT_SUCCESS | Payment of ₹666.57 succeeded via WALLET
+[PUSH] Arun | RIDE_COMPLETED | Ride RIDE-5002 completed
+[SMS] Arun | RIDE_COMPLETED | Ride RIDE-5002 completed
+[WHATSAPP] +91 98401 23001 (Arun) | RIDE_COMPLETED | Ride RIDE-5002 completed
+[PUSH] Vijay | RIDE_COMPLETED | Ride RIDE-5002 completed (WALLET)
+[SMS] Vijay | RIDE_COMPLETED | Ride RIDE-5002 completed (WALLET)
+[WHATSAPP] +91 98401 23105 (Vijay) | RIDE_COMPLETED | Ride RIDE-5002 completed (WALLET)
+
+========== SCENARIO 4: LATE CANCELLATION (4 MIN AFTER ASSIGN) ==========
+[PUSH] Karthik | RIDE_REQUESTED | Ride RIDE-5003 requested from Koyambedu to Egmore
+[PUSH] Karthik | CAPTAIN_ASSIGNED | Captain Suresh assigned for RIDE-5003
+[SMS] Karthik | CAPTAIN_ASSIGNED | Captain Suresh assigned for RIDE-5003
+[WHATSAPP] +91 98401 23003 (Karthik) | CAPTAIN_ASSIGNED | Captain Suresh assigned for RIDE-5003
+[PUSH] Suresh | CAPTAIN_ASSIGNED | New ride RIDE-5003 assigned: pickup at Koyambedu
+[SMS] Suresh | CAPTAIN_ASSIGNED | New ride RIDE-5003 assigned: pickup at Koyambedu
+[WHATSAPP] +91 98401 23103 (Suresh) | CAPTAIN_ASSIGNED | New ride RIDE-5003 assigned: pickup at Koyambedu
+[PUSH] Suresh | RIDE_CANCELLED | Customer cancelled RIDE-5003 (late fee ₹30.00)
+[SMS] Suresh | RIDE_CANCELLED | Customer cancelled RIDE-5003 (late fee ₹30.00)
+[WHATSAPP] +91 98401 23103 (Suresh) | RIDE_CANCELLED | Customer cancelled RIDE-5003 (late fee ₹30.00)
+[PUSH] Karthik | RIDE_CANCELLED | Ride RIDE-5003 cancelled (Fee: ₹30.00)
+[SMS] Karthik | RIDE_CANCELLED | Ride RIDE-5003 cancelled (Fee: ₹30.00)
+[WHATSAPP] +91 98401 23003 (Karthik) | RIDE_CANCELLED | Ride RIDE-5003 cancelled (Fee: ₹30.00)
+Cancelled RIDE-5003 | Late fee charged to next ride: ₹30.00 | Karthik outstanding fees: ₹30.00
+
+========== SCENARIO 5: CUSTOMER NO-SHOW (5 MIN WAIT) ==========
+[PUSH] Meera | RIDE_REQUESTED | Ride RIDE-5004 requested from Chennai Central to Egmore
+[PUSH] Meera | CAPTAIN_ASSIGNED | Captain Ravi assigned for RIDE-5004
+[SMS] Meera | CAPTAIN_ASSIGNED | Captain Ravi assigned for RIDE-5004
+[WHATSAPP] +91 98401 23005 (Meera) | CAPTAIN_ASSIGNED | Captain Ravi assigned for RIDE-5004
+[PUSH] Ravi | CAPTAIN_ASSIGNED | New ride RIDE-5004 assigned: pickup at Chennai Central
+[SMS] Ravi | CAPTAIN_ASSIGNED | New ride RIDE-5004 assigned: pickup at Chennai Central
+[WHATSAPP] +91 98401 23101 (Ravi) | CAPTAIN_ASSIGNED | New ride RIDE-5004 assigned: pickup at Chennai Central
+[PUSH] Meera | CAPTAIN_ARRIVED | Captain Ravi has arrived at Chennai Central
+[WHATSAPP] +91 98401 23005 (Meera) | CAPTAIN_ARRIVED | Captain Ravi has arrived at Chennai Central
+[PUSH] Ravi | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5004
+[WHATSAPP] +91 98401 23101 (Ravi) | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5004
+[PUSH] Meera | RIDE_CANCELLED | Ride RIDE-5004 cancelled as no-show (Fee ₹25.00 added to next ride)
+[SMS] Meera | RIDE_CANCELLED | Ride RIDE-5004 cancelled as no-show (Fee ₹25.00 added to next ride)
+[WHATSAPP] +91 98401 23005 (Meera) | RIDE_CANCELLED | Ride RIDE-5004 cancelled as no-show (Fee ₹25.00 added to next ride)
+[PUSH] Ravi | RIDE_CANCELLED | No-show confirmed for RIDE-5004 (Fee: ₹25.00)
+[SMS] Ravi | RIDE_CANCELLED | No-show confirmed for RIDE-5004 (Fee: ₹25.00)
+[WHATSAPP] +91 98401 23101 (Ravi) | RIDE_CANCELLED | No-show confirmed for RIDE-5004 (Fee: ₹25.00)
+No-show on RIDE-5004 | Fee carried forward: ₹25.00 | Credited captain on next ride: Ravi
+
+========== SCENARIO 6: OTP VERIFICATION & 3-FAIL AUTO-CANCEL ==========
+[PUSH] Karthik | RIDE_REQUESTED | Ride RIDE-5005 requested from Koyambedu to T. Nagar
+[PUSH] Karthik | CAPTAIN_ASSIGNED | Captain Suresh assigned for RIDE-5005
+[SMS] Karthik | CAPTAIN_ASSIGNED | Captain Suresh assigned for RIDE-5005
+[WHATSAPP] +91 98401 23003 (Karthik) | CAPTAIN_ASSIGNED | Captain Suresh assigned for RIDE-5005
+[PUSH] Suresh | CAPTAIN_ASSIGNED | New ride RIDE-5005 assigned: pickup at Koyambedu
+[SMS] Suresh | CAPTAIN_ASSIGNED | New ride RIDE-5005 assigned: pickup at Koyambedu
+[WHATSAPP] +91 98401 23103 (Suresh) | CAPTAIN_ASSIGNED | New ride RIDE-5005 assigned: pickup at Koyambedu
+[PUSH] Karthik | CAPTAIN_ARRIVED | Captain Suresh has arrived at Koyambedu
+[WHATSAPP] +91 98401 23003 (Karthik) | CAPTAIN_ARRIVED | Captain Suresh has arrived at Koyambedu
+[PUSH] Suresh | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5005
+[WHATSAPP] +91 98401 23103 (Suresh) | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5005
+Attempt 1 caught cleanly: Invalid OTP. Attempts left: 2
+Attempt 2 caught cleanly: Invalid OTP. Attempts left: 1
+[PUSH] Karthik | RIDE_STARTED | Ride RIDE-5005 started towards T. Nagar
+[PUSH] Suresh | RIDE_STARTED | Trip started for RIDE-5005
+-------- CHENNAI RIDE RECEIPT --------
+Fare before surge : ₹93.73
+Waiting charge    : ₹0.00
+Surge charge      : ₹0.00
+Night charge      : ₹0.00
+Trip fare         : ₹93.73
+Coupon discount   : ₹0.00
+Previous fees     : ₹30.00
+Subtotal          : ₹123.73
+GST (5%)          : ₹6.19
+--------------------------------------
+TOTAL             : ₹129.92
+--------------------------------------
+
+Payment Method: WALLET
+Payment Status: SUCCESS
+Message: Wallet payment successful: ₹129.92
+[PUSH] Karthik | PAYMENT_SUCCESS | Payment of ₹129.92 succeeded via WALLET
+[SMS] Karthik | PAYMENT_SUCCESS | Payment of ₹129.92 succeeded via WALLET
+[WHATSAPP] +91 98401 23003 (Karthik) | PAYMENT_SUCCESS | Payment of ₹129.92 succeeded via WALLET
+[PUSH] Karthik | RIDE_COMPLETED | Ride RIDE-5005 completed
+[SMS] Karthik | RIDE_COMPLETED | Ride RIDE-5005 completed
+[WHATSAPP] +91 98401 23003 (Karthik) | RIDE_COMPLETED | Ride RIDE-5005 completed
+[PUSH] Suresh | RIDE_COMPLETED | Ride RIDE-5005 completed (WALLET)
+[SMS] Suresh | RIDE_COMPLETED | Ride RIDE-5005 completed (WALLET)
+[WHATSAPP] +91 98401 23103 (Suresh) | RIDE_COMPLETED | Ride RIDE-5005 completed (WALLET)
+[PUSH] Meera | RIDE_REQUESTED | Ride RIDE-5006 requested from Chennai Central to T. Nagar
+[PUSH] Meera | CAPTAIN_ASSIGNED | Captain Ravi assigned for RIDE-5006
+[SMS] Meera | CAPTAIN_ASSIGNED | Captain Ravi assigned for RIDE-5006
+[WHATSAPP] +91 98401 23005 (Meera) | CAPTAIN_ASSIGNED | Captain Ravi assigned for RIDE-5006
+[PUSH] Ravi | CAPTAIN_ASSIGNED | New ride RIDE-5006 assigned: pickup at Chennai Central
+[SMS] Ravi | CAPTAIN_ASSIGNED | New ride RIDE-5006 assigned: pickup at Chennai Central
+[WHATSAPP] +91 98401 23101 (Ravi) | CAPTAIN_ASSIGNED | New ride RIDE-5006 assigned: pickup at Chennai Central
+[PUSH] Meera | CAPTAIN_ARRIVED | Captain Ravi has arrived at Chennai Central
+[WHATSAPP] +91 98401 23005 (Meera) | CAPTAIN_ARRIVED | Captain Ravi has arrived at Chennai Central
+[PUSH] Ravi | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5006
+[WHATSAPP] +91 98401 23101 (Ravi) | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5006
+3-OTP ride attempt 1: Invalid OTP. Attempts left: 2
+3-OTP ride attempt 2: Invalid OTP. Attempts left: 1
+[PUSH] Meera | RIDE_CANCELLED | Ride RIDE-5006 auto-cancelled after 3 wrong OTPs (Fee: ₹0.00)
+[SMS] Meera | RIDE_CANCELLED | Ride RIDE-5006 auto-cancelled after 3 wrong OTPs (Fee: ₹0.00)
+[WHATSAPP] +91 98401 23005 (Meera) | RIDE_CANCELLED | Ride RIDE-5006 auto-cancelled after 3 wrong OTPs (Fee: ₹0.00)
+[PUSH] Ravi | RIDE_CANCELLED | Ride RIDE-5006 cancelled due to 3 wrong OTP attempts
+[SMS] Ravi | RIDE_CANCELLED | Ride RIDE-5006 cancelled due to 3 wrong OTP attempts
+[WHATSAPP] +91 98401 23101 (Ravi) | RIDE_CANCELLED | Ride RIDE-5006 cancelled due to 3 wrong OTP attempts
+3-OTP ride attempt 3: Wrong OTP entered 3 times. Ride auto-cancelled (RIDE-5006)
+Bad OTP ride status: Ride Cancelled | Reason: OTP_FAILED | Fee: ₹0.00
+
+========== SCENARIO 7: CHANGE DESTINATION & END EARLY ==========
+[PUSH] Meera | RIDE_REQUESTED | Ride RIDE-5007 requested from Chennai Central to Chromepet
+[PUSH] Meera | CAPTAIN_ASSIGNED | Captain Ravi assigned for RIDE-5007
+[SMS] Meera | CAPTAIN_ASSIGNED | Captain Ravi assigned for RIDE-5007
+[WHATSAPP] +91 98401 23005 (Meera) | CAPTAIN_ASSIGNED | Captain Ravi assigned for RIDE-5007
+[PUSH] Ravi | CAPTAIN_ASSIGNED | New ride RIDE-5007 assigned: pickup at Chennai Central
+[SMS] Ravi | CAPTAIN_ASSIGNED | New ride RIDE-5007 assigned: pickup at Chennai Central
+[WHATSAPP] +91 98401 23101 (Ravi) | CAPTAIN_ASSIGNED | New ride RIDE-5007 assigned: pickup at Chennai Central
+[PUSH] Meera | CAPTAIN_ARRIVED | Captain Ravi has arrived at Chennai Central
+[WHATSAPP] +91 98401 23005 (Meera) | CAPTAIN_ARRIVED | Captain Ravi has arrived at Chennai Central
+[PUSH] Ravi | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5007
+[WHATSAPP] +91 98401 23101 (Ravi) | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5007
+[PUSH] Meera | RIDE_STARTED | Ride RIDE-5007 started towards Chromepet
+[PUSH] Ravi | RIDE_STARTED | Trip started for RIDE-5007
+-------- CHENNAI RIDE RECEIPT --------
+Fare before surge : ₹53.68
+Waiting charge    : ₹0.00
+Surge charge      : ₹0.00
+Night charge      : ₹0.00
+Trip fare         : ₹53.68
+Coupon discount   : ₹0.00
+Previous fees     : ₹25.00
+Subtotal          : ₹78.68
+GST (5%)          : ₹3.93
+--------------------------------------
+TOTAL             : ₹82.61
+--------------------------------------
+
+Payment Method: WALLET
+Payment Status: SUCCESS
+Message: Wallet payment successful: ₹82.61
+[PUSH] Meera | PAYMENT_SUCCESS | Payment of ₹82.61 succeeded via WALLET
+[SMS] Meera | PAYMENT_SUCCESS | Payment of ₹82.61 succeeded via WALLET
+[WHATSAPP] +91 98401 23005 (Meera) | PAYMENT_SUCCESS | Payment of ₹82.61 succeeded via WALLET
+[PUSH] Meera | RIDE_COMPLETED | Ride RIDE-5007 completed
+[SMS] Meera | RIDE_COMPLETED | Ride RIDE-5007 completed
+[WHATSAPP] +91 98401 23005 (Meera) | RIDE_COMPLETED | Ride RIDE-5007 completed
+[PUSH] Ravi | RIDE_COMPLETED | Ride RIDE-5007 completed (WALLET)
+[SMS] Ravi | RIDE_COMPLETED | Ride RIDE-5007 completed (WALLET)
+[WHATSAPP] +91 98401 23101 (Ravi) | RIDE_COMPLETED | Ride RIDE-5007 completed (WALLET)
+[PUSH] Priya | RIDE_REQUESTED | Ride RIDE-5008 requested from Tambaram to Chennai Airport
+[PUSH] Priya | CAPTAIN_ASSIGNED | Captain Vijay assigned for RIDE-5008
+[SMS] Priya | CAPTAIN_ASSIGNED | Captain Vijay assigned for RIDE-5008
+[WHATSAPP] +91 98401 23002 (Priya) | CAPTAIN_ASSIGNED | Captain Vijay assigned for RIDE-5008
+[PUSH] Vijay | CAPTAIN_ASSIGNED | New ride RIDE-5008 assigned: pickup at Tambaram
+[SMS] Vijay | CAPTAIN_ASSIGNED | New ride RIDE-5008 assigned: pickup at Tambaram
+[WHATSAPP] +91 98401 23105 (Vijay) | CAPTAIN_ASSIGNED | New ride RIDE-5008 assigned: pickup at Tambaram
+[PUSH] Priya | CAPTAIN_ARRIVED | Captain Vijay has arrived at Tambaram
+[WHATSAPP] +91 98401 23002 (Priya) | CAPTAIN_ARRIVED | Captain Vijay has arrived at Tambaram
+[PUSH] Vijay | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5008
+[WHATSAPP] +91 98401 23105 (Vijay) | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5008
+[PUSH] Priya | RIDE_STARTED | Ride RIDE-5008 started towards Chennai Airport
+[PUSH] Vijay | RIDE_STARTED | Trip started for RIDE-5008
+-------- CHENNAI RIDE RECEIPT --------
+Fare before surge : ₹133.64
+Waiting charge    : ₹0.00
+Surge charge      : ₹0.00
+Night charge      : ₹0.00
+Trip fare         : ₹133.64
+Coupon discount   : ₹0.00
+Previous fees     : ₹0.00
+Subtotal          : ₹133.64
+GST (5%)          : ₹6.68
+--------------------------------------
+TOTAL             : ₹140.32
+--------------------------------------
+
+Payment Method: CASH
+Payment Status: SUCCESS
+Message: Cash collected: ₹140.32
+[PUSH] Priya | PAYMENT_SUCCESS | Payment of ₹140.32 succeeded via CASH
+[SMS] Priya | PAYMENT_SUCCESS | Payment of ₹140.32 succeeded via CASH
+[WHATSAPP] +91 98401 23002 (Priya) | PAYMENT_SUCCESS | Payment of ₹140.32 succeeded via CASH
+[PUSH] Priya | RIDE_COMPLETED | Ride RIDE-5008 completed
+[SMS] Priya | RIDE_COMPLETED | Ride RIDE-5008 completed
+[WHATSAPP] +91 98401 23002 (Priya) | RIDE_COMPLETED | Ride RIDE-5008 completed
+[PUSH] Vijay | RIDE_COMPLETED | Ride RIDE-5008 completed (CASH)
+[SMS] Vijay | RIDE_COMPLETED | Ride RIDE-5008 completed (CASH)
+[WHATSAPP] +91 98401 23105 (Vijay) | RIDE_COMPLETED | Ride RIDE-5008 completed (CASH)
+
+========== SCENARIO 8: UPI OUTAGE -> PAYMENT_PENDING -> RETRY CASH ==========
+[PUSH] Divya | RIDE_REQUESTED | Ride RIDE-5009 requested from Perungudi to Sholinganallur
+[PUSH] Divya | CAPTAIN_ASSIGNED | Captain Bala assigned for RIDE-5009
+[SMS] Divya | CAPTAIN_ASSIGNED | Captain Bala assigned for RIDE-5009
+[WHATSAPP] +91 98401 23004 (Divya) | CAPTAIN_ASSIGNED | Captain Bala assigned for RIDE-5009
+[PUSH] Bala | CAPTAIN_ASSIGNED | New ride RIDE-5009 assigned: pickup at Perungudi
+[SMS] Bala | CAPTAIN_ASSIGNED | New ride RIDE-5009 assigned: pickup at Perungudi
+[WHATSAPP] +91 98401 23104 (Bala) | CAPTAIN_ASSIGNED | New ride RIDE-5009 assigned: pickup at Perungudi
+[PUSH] Divya | CAPTAIN_ARRIVED | Captain Bala has arrived at Perungudi
+[WHATSAPP] +91 98401 23004 (Divya) | CAPTAIN_ARRIVED | Captain Bala has arrived at Perungudi
+[PUSH] Bala | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5009
+[WHATSAPP] +91 98401 23104 (Bala) | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5009
+[PUSH] Divya | RIDE_STARTED | Ride RIDE-5009 started towards Sholinganallur
+[PUSH] Bala | RIDE_STARTED | Trip started for RIDE-5009
+-------- CHENNAI RIDE RECEIPT --------
+Fare before surge : ₹112.59
+Waiting charge    : ₹0.00
+Surge charge      : ₹0.00
+Night charge      : ₹0.00
+Trip fare         : ₹112.59
+Coupon discount   : ₹0.00
+Previous fees     : ₹0.00
+Subtotal          : ₹112.59
+GST (5%)          : ₹5.63
+--------------------------------------
+TOTAL             : ₹118.22
+--------------------------------------
+
+Payment Method: UPI
+Payment Status: FAILED
+Message: UPI payment failed: Bank server is unavailable
+[PUSH] Divya | PAYMENT_FAILED | Payment failed for RIDE-5009: UPI payment failed: Bank server is unavailable
+[SMS] Divya | PAYMENT_FAILED | Payment failed for RIDE-5009: UPI payment failed: Bank server is unavailable
+[WHATSAPP] +91 98401 23004 (Divya) | PAYMENT_FAILED | Payment failed for RIDE-5009: UPI payment failed: Bank server is unavailable
+Status after failed UPI: Payment Pending
+New booking blocked as expected: Please clear your pending payment first (RIDE-5009)
+
+Retrying payment...
+Payment Method: CASH
+Payment Status: SUCCESS
+Message: Cash collected: ₹118.22
+[PUSH] Divya | PAYMENT_SUCCESS | Payment of ₹118.22 succeeded via CASH
+[SMS] Divya | PAYMENT_SUCCESS | Payment of ₹118.22 succeeded via CASH
+[WHATSAPP] +91 98401 23004 (Divya) | PAYMENT_SUCCESS | Payment of ₹118.22 succeeded via CASH
+[PUSH] Divya | RIDE_COMPLETED | Ride RIDE-5009 completed
+[SMS] Divya | RIDE_COMPLETED | Ride RIDE-5009 completed
+[WHATSAPP] +91 98401 23004 (Divya) | RIDE_COMPLETED | Ride RIDE-5009 completed
+[PUSH] Bala | RIDE_COMPLETED | Ride RIDE-5009 completed (CASH)
+[SMS] Bala | RIDE_COMPLETED | Ride RIDE-5009 completed (CASH)
+[WHATSAPP] +91 98401 23104 (Bala) | RIDE_COMPLETED | Ride RIDE-5009 completed (CASH)
+Bala dues after cash collection: ₹518.15 (blocked for cash? true)
+
+========== SCENARIO 9: CASH DUES LIMIT (> Rs.500 SKIPPED) ==========
+[PUSH] Divya | RIDE_REQUESTED | Ride RIDE-5010 requested from Sholinganallur to Perungudi
+[PUSH] Divya | CAPTAIN_ASSIGNED | Captain Ganesh assigned for RIDE-5010
+[SMS] Divya | CAPTAIN_ASSIGNED | Captain Ganesh assigned for RIDE-5010
+[WHATSAPP] +91 98401 23004 (Divya) | CAPTAIN_ASSIGNED | Captain Ganesh assigned for RIDE-5010
+[PUSH] Ganesh | CAPTAIN_ASSIGNED | New ride RIDE-5010 assigned: pickup at Sholinganallur
+[SMS] Ganesh | CAPTAIN_ASSIGNED | New ride RIDE-5010 assigned: pickup at Sholinganallur
+[WHATSAPP] +91 98401 23109 (Ganesh) | CAPTAIN_ASSIGNED | New ride RIDE-5010 assigned: pickup at Sholinganallur
+--- Matching Offer Log ---
+  * Skipped CAP-2003 (Suresh): too far (15.7 km at T. Nagar)
+  * Skipped CAP-2099 (Bala): blocked for cash rides (owes ₹518.15)
+  * Offer accepted by CAP-2004 (Ganesh) at Sholinganallur (0.00 km away, ETA 14:16)
+[PUSH] Divya | CAPTAIN_ARRIVED | Captain Ganesh has arrived at Sholinganallur
+[WHATSAPP] +91 98401 23004 (Divya) | CAPTAIN_ARRIVED | Captain Ganesh has arrived at Sholinganallur
+[PUSH] Ganesh | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5010
+[WHATSAPP] +91 98401 23109 (Ganesh) | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5010
+[PUSH] Divya | RIDE_STARTED | Ride RIDE-5010 started towards Perungudi
+[PUSH] Ganesh | RIDE_STARTED | Trip started for RIDE-5010
+-------- CHENNAI RIDE RECEIPT --------
+Fare before surge : ₹112.59
+Waiting charge    : ₹0.00
+Surge charge      : ₹0.00
+Night charge      : ₹0.00
+Trip fare         : ₹112.59
+Coupon discount   : ₹0.00
+Previous fees     : ₹0.00
+Subtotal          : ₹112.59
+GST (5%)          : ₹5.63
+--------------------------------------
+TOTAL             : ₹118.22
+--------------------------------------
+
+Payment Method: CASH
+Payment Status: SUCCESS
+Message: Cash collected: ₹118.22
+[PUSH] Divya | PAYMENT_SUCCESS | Payment of ₹118.22 succeeded via CASH
+[SMS] Divya | PAYMENT_SUCCESS | Payment of ₹118.22 succeeded via CASH
+[WHATSAPP] +91 98401 23004 (Divya) | PAYMENT_SUCCESS | Payment of ₹118.22 succeeded via CASH
+[PUSH] Divya | RIDE_COMPLETED | Ride RIDE-5010 completed
+[SMS] Divya | RIDE_COMPLETED | Ride RIDE-5010 completed
+[WHATSAPP] +91 98401 23004 (Divya) | RIDE_COMPLETED | Ride RIDE-5010 completed
+[PUSH] Ganesh | RIDE_COMPLETED | Ride RIDE-5010 completed (CASH)
+[SMS] Ganesh | RIDE_COMPLETED | Ride RIDE-5010 completed (CASH)
+[WHATSAPP] +91 98401 23109 (Ganesh) | RIDE_COMPLETED | Ride RIDE-5010 completed (CASH)
+Bala settling dues of ₹518.15...
+Bala dues after settlement: ₹0.00 (blocked? false)
+
+========== SCENARIO 10: NIGHT RIDE (11:30 PM) + FIRSTRIDE COUPON ==========
+[PUSH] Karthik | RIDE_REQUESTED | Ride RIDE-5011 requested from T. Nagar to Chennai Airport
+[PUSH] Karthik | CAPTAIN_ASSIGNED | Captain Suresh assigned for RIDE-5011
+[SMS] Karthik | CAPTAIN_ASSIGNED | Captain Suresh assigned for RIDE-5011
+[WHATSAPP] +91 98401 23003 (Karthik) | CAPTAIN_ASSIGNED | Captain Suresh assigned for RIDE-5011
+[PUSH] Suresh | CAPTAIN_ASSIGNED | New ride RIDE-5011 assigned: pickup at T. Nagar
+[SMS] Suresh | CAPTAIN_ASSIGNED | New ride RIDE-5011 assigned: pickup at T. Nagar
+[WHATSAPP] +91 98401 23103 (Suresh) | CAPTAIN_ASSIGNED | New ride RIDE-5011 assigned: pickup at T. Nagar
+[PUSH] Karthik | CAPTAIN_ARRIVED | Captain Suresh has arrived at T. Nagar
+[WHATSAPP] +91 98401 23003 (Karthik) | CAPTAIN_ARRIVED | Captain Suresh has arrived at T. Nagar
+[PUSH] Suresh | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5011
+[WHATSAPP] +91 98401 23103 (Suresh) | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5011
+[PUSH] Karthik | RIDE_STARTED | Ride RIDE-5011 started towards Chennai Airport
+[PUSH] Suresh | RIDE_STARTED | Trip started for RIDE-5011
+-------- CHENNAI RIDE RECEIPT --------
+Fare before surge : ₹138.27
+Waiting charge    : ₹0.00
+Surge charge      : ₹0.00
+Night charge      : ₹27.65
+Trip fare         : ₹165.92
+Coupon discount   : ₹50.00
+Previous fees     : ₹0.00
+Subtotal          : ₹115.92
+GST (5%)          : ₹5.80
+--------------------------------------
+TOTAL             : ₹121.72
+--------------------------------------
+
+Payment Method: WALLET
+Payment Status: SUCCESS
+Message: Wallet payment successful: ₹121.72
+[PUSH] Karthik | PAYMENT_SUCCESS | Payment of ₹121.72 succeeded via WALLET
+[SMS] Karthik | PAYMENT_SUCCESS | Payment of ₹121.72 succeeded via WALLET
+[WHATSAPP] +91 98401 23003 (Karthik) | PAYMENT_SUCCESS | Payment of ₹121.72 succeeded via WALLET
+[PUSH] Karthik | RIDE_COMPLETED | Ride RIDE-5011 completed
+[SMS] Karthik | RIDE_COMPLETED | Ride RIDE-5011 completed
+[WHATSAPP] +91 98401 23003 (Karthik) | RIDE_COMPLETED | Ride RIDE-5011 completed
+[PUSH] Suresh | RIDE_COMPLETED | Ride RIDE-5011 completed (WALLET)
+[SMS] Suresh | RIDE_COMPLETED | Ride RIDE-5011 completed (WALLET)
+[WHATSAPP] +91 98401 23103 (Suresh) | RIDE_COMPLETED | Ride RIDE-5011 completed (WALLET)
+
+========== SCENARIO 11: RATINGS & LEADERBOARD ==========
+Captain CAP-2002 received 5 stars
+Customer CUS-1002 received 5 stars
+Captain CAP-2006 received 5 stars
+Customer CUS-1001 received 4 stars
+Captain CAP-2003 received 4 stars
+Customer CUS-1003 received 5 stars
+Captain CAP-2001 received 5 stars
+Customer CUS-1005 received 5 stars
+Captain CAP-2006 received 5 stars
+Customer CUS-1002 received 4 stars
+Captain CAP-2099 received 3 stars
+Customer CUS-1004 received 4 stars
+Captain CAP-2004 received 5 stars
+Customer CUS-1004 received 5 stars
+Captain CAP-2003 received 4 stars
+Customer CUS-1003 received 5 stars
+
+========== CAPTAIN LEADERBOARD ==========
+1. Vijay | Average: 5.00 | Ratings: 2
+2. Ravi | Average: 5.00 | Ratings: 1
+3. Mani | Average: 5.00 | Ratings: 1
+4. Ganesh | Average: 5.00 | Ratings: 1
+5. Suresh | Average: 4.00 | Ratings: 2
+6. Bala | Average: 3.50 | Ratings: 6
+7. Ajith | Average: 0.00 | Ratings: 0
+8. Kumar | Average: 0.00 | Ratings: 0
+9. Senthil | Average: 0.00 | Ratings: 0
+=========================================
+
+========== FLAGGED CAPTAINS ==========
+Bala | Average: 3.50 | Ratings: 6
+======================================
+
+========== SCENARIO 12: END-OF-DAY REPORT ==========
+
+========== EARNINGS REPORT ==========
+DayEarnings{captainId='CAP-2002', date=2026-12-11, earnings=₹129.78, commission=₹32.45, gst=₹8.11, cash=₹0.00, digital=₹170.34}
+DayEarnings{captainId='CAP-2006', date=2026-12-11, earnings=₹614.77, commission=₹153.70, gst=₹38.42, cash=₹140.32, digital=₹666.57}
+DayEarnings{captainId='CAP-2003', date=2026-12-11, earnings=₹191.72, commission=₹47.93, gst=₹11.99, cash=₹0.00, digital=₹251.64}
+DayEarnings{captainId='CAP-2001', date=2026-12-11, earnings=₹62.94, commission=₹15.74, gst=₹3.93, cash=₹0.00, digital=₹82.61}
+DayEarnings{captainId='CAP-2099', date=2026-12-11, earnings=₹90.07, commission=₹22.52, gst=₹5.63, cash=₹118.22, digital=₹0.00}
+DayEarnings{captainId='CAP-2004', date=2026-12-11, earnings=₹90.07, commission=₹22.52, gst=₹5.63, cash=₹118.22, digital=₹0.00}
+-------------------------------------
+Customer payments: ₹1,547.92
+Captain earnings: ₹1,179.35
+Platform commission: ₹294.86
+GST: ₹73.71
+Cash collected: ₹376.76
+Digital collected: ₹1,171.16
+Books balanced: YES
+=====================================
+
+===== NOTIFICATION LOG =====
+Priya | RIDE_REQUESTED | Ride RIDE-5001 requested from T. Nagar to Tambaram
+Priya | CAPTAIN_ASSIGNED | Captain Mani assigned for RIDE-5001
+Mani | CAPTAIN_ASSIGNED | New ride RIDE-5001 assigned: pickup at T. Nagar
+Priya | CAPTAIN_ARRIVED | Captain Mani has arrived at T. Nagar
+Mani | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5001
+Priya | RIDE_STARTED | Ride RIDE-5001 started towards Tambaram
+Mani | RIDE_STARTED | Trip started for RIDE-5001
+Priya | PAYMENT_SUCCESS | Payment of ₹170.34 succeeded via WALLET
+Priya | RIDE_COMPLETED | Ride RIDE-5001 completed
+Mani | RIDE_COMPLETED | Ride RIDE-5001 completed (WALLET)
+Arun | RIDE_REQUESTED | Ride RIDE-5002 requested from Egmore to Tambaram
+Arun | CAPTAIN_ASSIGNED | Captain Vijay assigned for RIDE-5002
+Vijay | CAPTAIN_ASSIGNED | New ride RIDE-5002 assigned: pickup at Egmore
+Arun | CAPTAIN_ARRIVED | Captain Vijay has arrived at Egmore
+Vijay | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5002
+Arun | RIDE_STARTED | Ride RIDE-5002 started towards Tambaram
+Vijay | RIDE_STARTED | Trip started for RIDE-5002
+Arun | PAYMENT_SUCCESS | Payment of ₹666.57 succeeded via WALLET
+Arun | RIDE_COMPLETED | Ride RIDE-5002 completed
+Vijay | RIDE_COMPLETED | Ride RIDE-5002 completed (WALLET)
+Karthik | RIDE_REQUESTED | Ride RIDE-5003 requested from Koyambedu to Egmore
+Karthik | CAPTAIN_ASSIGNED | Captain Suresh assigned for RIDE-5003
+Suresh | CAPTAIN_ASSIGNED | New ride RIDE-5003 assigned: pickup at Koyambedu
+Suresh | RIDE_CANCELLED | Customer cancelled RIDE-5003 (late fee ₹30.00)
+Karthik | RIDE_CANCELLED | Ride RIDE-5003 cancelled (Fee: ₹30.00)
+Meera | RIDE_REQUESTED | Ride RIDE-5004 requested from Chennai Central to Egmore
+Meera | CAPTAIN_ASSIGNED | Captain Ravi assigned for RIDE-5004
+Ravi | CAPTAIN_ASSIGNED | New ride RIDE-5004 assigned: pickup at Chennai Central
+Meera | CAPTAIN_ARRIVED | Captain Ravi has arrived at Chennai Central
+Ravi | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5004
+Meera | RIDE_CANCELLED | Ride RIDE-5004 cancelled as no-show (Fee ₹25.00 added to next ride)
+Ravi | RIDE_CANCELLED | No-show confirmed for RIDE-5004 (Fee: ₹25.00)
+Karthik | RIDE_REQUESTED | Ride RIDE-5005 requested from Koyambedu to T. Nagar
+Karthik | CAPTAIN_ASSIGNED | Captain Suresh assigned for RIDE-5005
+Suresh | CAPTAIN_ASSIGNED | New ride RIDE-5005 assigned: pickup at Koyambedu
+Karthik | CAPTAIN_ARRIVED | Captain Suresh has arrived at Koyambedu
+Suresh | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5005
+Karthik | RIDE_STARTED | Ride RIDE-5005 started towards T. Nagar
+Suresh | RIDE_STARTED | Trip started for RIDE-5005
+Karthik | PAYMENT_SUCCESS | Payment of ₹129.92 succeeded via WALLET
+Karthik | RIDE_COMPLETED | Ride RIDE-5005 completed
+Suresh | RIDE_COMPLETED | Ride RIDE-5005 completed (WALLET)
+Meera | RIDE_REQUESTED | Ride RIDE-5006 requested from Chennai Central to T. Nagar
+Meera | CAPTAIN_ASSIGNED | Captain Ravi assigned for RIDE-5006
+Ravi | CAPTAIN_ASSIGNED | New ride RIDE-5006 assigned: pickup at Chennai Central
+Meera | CAPTAIN_ARRIVED | Captain Ravi has arrived at Chennai Central
+Ravi | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5006
+Meera | RIDE_CANCELLED | Ride RIDE-5006 auto-cancelled after 3 wrong OTPs (Fee: ₹0.00)
+Ravi | RIDE_CANCELLED | Ride RIDE-5006 cancelled due to 3 wrong OTP attempts
+Meera | RIDE_REQUESTED | Ride RIDE-5007 requested from Chennai Central to Chromepet
+Meera | CAPTAIN_ASSIGNED | Captain Ravi assigned for RIDE-5007
+Ravi | CAPTAIN_ASSIGNED | New ride RIDE-5007 assigned: pickup at Chennai Central
+Meera | CAPTAIN_ARRIVED | Captain Ravi has arrived at Chennai Central
+Ravi | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5007
+Meera | RIDE_STARTED | Ride RIDE-5007 started towards Chromepet
+Ravi | RIDE_STARTED | Trip started for RIDE-5007
+Meera | PAYMENT_SUCCESS | Payment of ₹82.61 succeeded via WALLET
+Meera | RIDE_COMPLETED | Ride RIDE-5007 completed
+Ravi | RIDE_COMPLETED | Ride RIDE-5007 completed (WALLET)
+Priya | RIDE_REQUESTED | Ride RIDE-5008 requested from Tambaram to Chennai Airport
+Priya | CAPTAIN_ASSIGNED | Captain Vijay assigned for RIDE-5008
+Vijay | CAPTAIN_ASSIGNED | New ride RIDE-5008 assigned: pickup at Tambaram
+Priya | CAPTAIN_ARRIVED | Captain Vijay has arrived at Tambaram
+Vijay | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5008
+Priya | RIDE_STARTED | Ride RIDE-5008 started towards Chennai Airport
+Vijay | RIDE_STARTED | Trip started for RIDE-5008
+Priya | PAYMENT_SUCCESS | Payment of ₹140.32 succeeded via CASH
+Priya | RIDE_COMPLETED | Ride RIDE-5008 completed
+Vijay | RIDE_COMPLETED | Ride RIDE-5008 completed (CASH)
+Divya | RIDE_REQUESTED | Ride RIDE-5009 requested from Perungudi to Sholinganallur
+Divya | CAPTAIN_ASSIGNED | Captain Bala assigned for RIDE-5009
+Bala | CAPTAIN_ASSIGNED | New ride RIDE-5009 assigned: pickup at Perungudi
+Divya | CAPTAIN_ARRIVED | Captain Bala has arrived at Perungudi
+Bala | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5009
+Divya | RIDE_STARTED | Ride RIDE-5009 started towards Sholinganallur
+Bala | RIDE_STARTED | Trip started for RIDE-5009
+Divya | PAYMENT_FAILED | Payment failed for RIDE-5009: UPI payment failed: Bank server is unavailable
+Divya | PAYMENT_SUCCESS | Payment of ₹118.22 succeeded via CASH
+Divya | RIDE_COMPLETED | Ride RIDE-5009 completed
+Bala | RIDE_COMPLETED | Ride RIDE-5009 completed (CASH)
+Divya | RIDE_REQUESTED | Ride RIDE-5010 requested from Sholinganallur to Perungudi
+Divya | CAPTAIN_ASSIGNED | Captain Ganesh assigned for RIDE-5010
+Ganesh | CAPTAIN_ASSIGNED | New ride RIDE-5010 assigned: pickup at Sholinganallur
+Divya | CAPTAIN_ARRIVED | Captain Ganesh has arrived at Sholinganallur
+Ganesh | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5010
+Divya | RIDE_STARTED | Ride RIDE-5010 started towards Perungudi
+Ganesh | RIDE_STARTED | Trip started for RIDE-5010
+Divya | PAYMENT_SUCCESS | Payment of ₹118.22 succeeded via CASH
+Divya | RIDE_COMPLETED | Ride RIDE-5010 completed
+Ganesh | RIDE_COMPLETED | Ride RIDE-5010 completed (CASH)
+Karthik | RIDE_REQUESTED | Ride RIDE-5011 requested from T. Nagar to Chennai Airport
+Karthik | CAPTAIN_ASSIGNED | Captain Suresh assigned for RIDE-5011
+Suresh | CAPTAIN_ASSIGNED | New ride RIDE-5011 assigned: pickup at T. Nagar
+Karthik | CAPTAIN_ARRIVED | Captain Suresh has arrived at T. Nagar
+Suresh | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5011
+Karthik | RIDE_STARTED | Ride RIDE-5011 started towards Chennai Airport
+Suresh | RIDE_STARTED | Trip started for RIDE-5011
+Karthik | PAYMENT_SUCCESS | Payment of ₹121.72 succeeded via WALLET
+Karthik | RIDE_COMPLETED | Ride RIDE-5011 completed
+Suresh | RIDE_COMPLETED | Ride RIDE-5011 completed (WALLET)
+
+Tip: Run with --menu for the interactive console app.
+
+======================================
+       CHENNAI RIDE SELF-CHECK
+======================================
+[PASS] 1. Money rounding HALF_UP
+[PASS] 2. Negative money throws IllegalArgumentException
+[PASS] 3. Non-TN plate throws IllegalArgumentException
+[PASS] 4. Bike minimum fare ₹25.00
+[PASS] 5. Worked Example 1 Total ₹238.88
+[PASS] 6. Worked Example 2 Total ₹178.00
+[PASS] 7. Surge peak+hotspot+4open+2free = 1.8
+[PASS] 8. Surge non-peak 0 free captains = 1.5
+[PUSH] Alice | RIDE_REQUESTED | Ride RIDE-5001 requested from Egmore to Tambaram
+[PUSH] Alice | CAPTAIN_ASSIGNED | Captain Cap1 assigned for RIDE-5001
+[SMS] Alice | CAPTAIN_ASSIGNED | Captain Cap1 assigned for RIDE-5001
+[WHATSAPP] +91 98401 11111 (Alice) | CAPTAIN_ASSIGNED | Captain Cap1 assigned for RIDE-5001
+[PUSH] Cap1 | CAPTAIN_ASSIGNED | New ride RIDE-5001 assigned: pickup at Egmore
+[SMS] Cap1 | CAPTAIN_ASSIGNED | New ride RIDE-5001 assigned: pickup at Egmore
+[WHATSAPP] +91 98401 22222 (Cap1) | CAPTAIN_ASSIGNED | New ride RIDE-5001 assigned: pickup at Egmore
+[PASS] 9. Booking with active ride throws ActiveRideExistsException
+[PASS] 10. 4 passengers on Auto throws InvalidBookingException
+[PASS] 11. start() while CAPTAIN_ASSIGNED throws InvalidRideStatusException
+[PUSH] Alice | CAPTAIN_ARRIVED | Captain Cap1 has arrived at Egmore
+[WHATSAPP] +91 98401 11111 (Alice) | CAPTAIN_ARRIVED | Captain Cap1 has arrived at Egmore
+[PUSH] Cap1 | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5001
+[WHATSAPP] +91 98401 22222 (Cap1) | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5001
+[PASS] 22. Another customer asking OTP throws IllegalArgumentException
+[PUSH] Alice | RIDE_STARTED | Ride RIDE-5001 started towards Tambaram
+[PUSH] Cap1 | RIDE_STARTED | Trip started for RIDE-5001
+[PASS] 12. Cancelling IN_PROGRESS ride throws InvalidRideStatusException
+[PASS] 14. Changing destination twice throws on second call
+-------- CHENNAI RIDE RECEIPT --------
+Fare before surge : ₹367.20
+Waiting charge    : ₹0.00
+Surge charge      : ₹146.88
+Night charge      : ₹0.00
+Trip fare         : ₹514.08
+Coupon discount   : ₹0.00
+Previous fees     : ₹0.00
+Subtotal          : ₹514.08
+GST (5%)          : ₹25.70
+--------------------------------------
+TOTAL             : ₹539.78
+--------------------------------------
+
+Payment Method: CASH
+Payment Status: SUCCESS
+Message: Cash collected: ₹539.78
+[PUSH] Alice | PAYMENT_SUCCESS | Payment of ₹539.78 succeeded via CASH
+[SMS] Alice | PAYMENT_SUCCESS | Payment of ₹539.78 succeeded via CASH
+[WHATSAPP] +91 98401 11111 (Alice) | PAYMENT_SUCCESS | Payment of ₹539.78 succeeded via CASH
+[PUSH] Alice | RIDE_COMPLETED | Ride RIDE-5001 completed
+[SMS] Alice | RIDE_COMPLETED | Ride RIDE-5001 completed
+[WHATSAPP] +91 98401 11111 (Alice) | RIDE_COMPLETED | Ride RIDE-5001 completed
+[PUSH] Cap1 | RIDE_COMPLETED | Ride RIDE-5001 completed (CASH)
+[SMS] Cap1 | RIDE_COMPLETED | Ride RIDE-5001 completed (CASH)
+[WHATSAPP] +91 98401 22222 (Cap1) | RIDE_COMPLETED | Ride RIDE-5001 completed (CASH)
+[PASS] 17. Paying COMPLETED ride twice throws InvalidRideStatusException
+[PUSH] Charlie | RIDE_REQUESTED | Ride RIDE-5002 requested from Chromepet to Tambaram
+[PUSH] Charlie | CAPTAIN_ASSIGNED | Captain Cap1 assigned for RIDE-5002
+[SMS] Charlie | CAPTAIN_ASSIGNED | Captain Cap1 assigned for RIDE-5002
+[WHATSAPP] +91 98401 44444 (Charlie) | CAPTAIN_ASSIGNED | Captain Cap1 assigned for RIDE-5002
+[PUSH] Cap1 | CAPTAIN_ASSIGNED | New ride RIDE-5002 assigned: pickup at Chromepet
+[SMS] Cap1 | CAPTAIN_ASSIGNED | New ride RIDE-5002 assigned: pickup at Chromepet
+[WHATSAPP] +91 98401 22222 (Cap1) | CAPTAIN_ASSIGNED | New ride RIDE-5002 assigned: pickup at Chromepet
+[PUSH] Charlie | CAPTAIN_ARRIVED | Captain Cap1 has arrived at Chromepet
+[WHATSAPP] +91 98401 44444 (Charlie) | CAPTAIN_ARRIVED | Captain Cap1 has arrived at Chromepet
+[PUSH] Cap1 | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5002
+[WHATSAPP] +91 98401 22222 (Cap1) | CAPTAIN_ARRIVED | Arrived at pickup for RIDE-5002
+[PUSH] Charlie | RIDE_CANCELLED | Ride RIDE-5002 auto-cancelled after 3 wrong OTPs (Fee: ₹0.00)
+[SMS] Charlie | RIDE_CANCELLED | Ride RIDE-5002 auto-cancelled after 3 wrong OTPs (Fee: ₹0.00)
+[WHATSAPP] +91 98401 44444 (Charlie) | RIDE_CANCELLED | Ride RIDE-5002 auto-cancelled after 3 wrong OTPs (Fee: ₹0.00)
+[PUSH] Cap1 | RIDE_CANCELLED | Ride RIDE-5002 cancelled due to 3 wrong OTP attempts
+[SMS] Cap1 | RIDE_CANCELLED | Ride RIDE-5002 cancelled due to 3 wrong OTP attempts
+[WHATSAPP] +91 98401 22222 (Cap1) | RIDE_CANCELLED | Ride RIDE-5002 cancelled due to 3 wrong OTP attempts
+[PASS] 13. Third wrong OTP auto-cancels with OTP_FAILED & ₹0 fee
+[PASS] 20. Rating cancelled ride throws InvalidRideStatusException
+[PUSH] Charlie | RIDE_REQUESTED | Ride RIDE-5003 requested from Chromepet to Tambaram
+[PUSH] Charlie | CAPTAIN_ASSIGNED | Captain Cap1 assigned for RIDE-5003
+[SMS] Charlie | CAPTAIN_ASSIGNED | Captain Cap1 assigned for RIDE-5003
+[WHATSAPP] +91 98401 44444 (Charlie) | CAPTAIN_ASSIGNED | Captain Cap1 assigned for RIDE-5003
+[PUSH] Cap1 | CAPTAIN_ASSIGNED | New ride RIDE-5003 assigned: pickup at Chromepet
+[SMS] Cap1 | CAPTAIN_ASSIGNED | New ride RIDE-5003 assigned: pickup at Chromepet
+[WHATSAPP] +91 98401 22222 (Cap1) | CAPTAIN_ASSIGNED | New ride RIDE-5003 assigned: pickup at Chromepet
+[PUSH] Cap1 | RIDE_CANCELLED | Customer cancelled RIDE-5003
+[SMS] Cap1 | RIDE_CANCELLED | Customer cancelled RIDE-5003
+[WHATSAPP] +91 98401 22222 (Cap1) | RIDE_CANCELLED | Customer cancelled RIDE-5003
+[PUSH] Charlie | RIDE_CANCELLED | Ride RIDE-5003 cancelled (Fee: ₹0.00)
+[SMS] Charlie | RIDE_CANCELLED | Ride RIDE-5003 cancelled (Fee: ₹0.00)
+[WHATSAPP] +91 98401 44444 (Charlie) | RIDE_CANCELLED | Ride RIDE-5003 cancelled (Fee: ₹0.00)
+[PASS] 15. Customer cancels within 2 min has ₹0 fee
+[PASS] 16. Wallet ₹50 vs ₹238.88 throws & preserves ₹50 balance
+[PASS] 18. Captain with ₹540 dues ineligible for cash ride
+[PASS] 19. Captain on ride goOffline() throws CaptainBusyException
+[PASS] 21. SmsNotifier.handles(RIDE_STARTED) is false
+[PASS] 23. getRideHistory() is unmodifiable
+[PASS] 24. Money.of(20).equals(Money.of("20.00")) is true
+[PASS] 25. Worked Example 3 split & EarningsService.isBalanced()
+[PASS] 26. Ride and User equality + WhatsAppNotifier handles RIDE_COMPLETED
+--------------------------------------
+SelfCheck Result: 26/26 passed (0 failed)
+======================================
