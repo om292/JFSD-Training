@@ -24,7 +24,7 @@ export default function RequestFormPage() {
       const res = await requests.create(form);
       navigate(`/requests/${res.data.id}`);       // open the new DRAFT
     } catch (err) {
-      setErrors(err.errors);                      // { title: "must not be blank", ... }
+      setErrors(err.errors ?? {});                 // { title: "must not be blank", ... }
       setMessage(err.message);
     }
   }
