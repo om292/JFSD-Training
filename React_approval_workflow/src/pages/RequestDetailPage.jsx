@@ -7,8 +7,8 @@ import { useAuth } from '../auth/AuthContext.jsx';
 const LABELS = { SUBMIT: 'Submit', APPROVE: 'Approve', REJECT: 'Reject', CLOSE: 'Close', ARCHIVE: 'Archive', DELETE: 'Delete' };
 
 /**
- * The buttons come from allowedActions in the API response (Stage 6): the backend decides what
- * this user may do in this state. The UI never repeats the workflow rules.
+ * Stage 5 does not return allowedActions. The page derives likely actions from the
+ * authenticated role and current status; the backend still validates every transition.
  */
 export default function RequestDetailPage() {
   const { id } = useParams();
@@ -40,7 +40,7 @@ export default function RequestDetailPage() {
         ARCHIVE: () => requests.archive(id),
       }[action];
       const res = await call();
-      setRequest(res.data);            // the response is the updated request, with new allowedActions
+      setRequest(res.data);            // refresh from the backend after the transition
       setReason('');
     } catch (err) {
       setError(err.errors?.reason ?? err.message);   // e.g. 400 "Rejection reason is mandatory", 409 ...
