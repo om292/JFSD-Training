@@ -1,0 +1,28 @@
+name: Approval Workflow Frontend Build
+
+on:
+  push:
+    paths:
+      - "React_approval_workflow/**"
+      - ".github/workflows/approval-frontend-build.yml"
+  pull_request:
+    paths:
+      - "React_approval_workflow/**"
+      - ".github/workflows/approval-frontend-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: React_approval_workflow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: React_approval_workflow/package-lock.json
+      - run: npm ci
+      - run: npm run build
