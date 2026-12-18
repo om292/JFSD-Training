@@ -6,12 +6,14 @@ export const auth = {
   login: (email, password) => api.post('/auth/login', { email, password }),
   logout: () => api.post('/auth/logout'),
   me: () => api.get('/users/me'),
+  users: (params) => api.get('/users', { params }),
+  updateUser: (id, body) => api.put(`/users/${id}`, body),
+  setUserActive: (id, active) => api.patch(`/users/${id}/active`, { active }),
 };
 
 export const requests = {
   // params: { q, status, priority, category, page, size, sort } -> ?q=..&status=PENDING,ESCALATED
   search: (params) => api.get('/requests', { params, paramsSerializer: { indexes: null } }),
-  summary: () => api.get('/requests/summary'),
   get: (id) => api.get(`/requests/${id}`),
   create: (body) => api.post('/requests', body),
   submit: (id) => api.post(`/requests/${id}/submit`),
